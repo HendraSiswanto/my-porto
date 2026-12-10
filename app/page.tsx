@@ -38,6 +38,7 @@ const featuredProjects = [
     live: "https://moneytracker-project.vercel.app/",
     github: "https://github.com/HendraSiswanto/Money-tracker",
     image: "/images/moneyTracker.png",
+    featured: true,
   },
 ];
 
