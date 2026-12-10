@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ProjectCard from "@/components/ProjectCard";
+import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
   title: "Hendra Siswanto - Full-Stack & Frontend Developer",
@@ -20,7 +21,7 @@ const techStack = [
 ];
 
 const featuredProjects = [
-  {
+ {
     title: "StockFlow – Inventory & Stock Management",
     description:
       "A full-stack inventory management system for tracking stock mutations, asset valuation, categories, and audit history in real time.",
@@ -45,7 +46,7 @@ const featuredProjects = [
 export default function Home() {
   return (
     <main className="max-w-5xl mx-auto px-6">
-      {/* Hero Section */}
+      {/* Hero Section (Langsung muncul saat page load) */}
       <section className="min-h-[calc(100vh-140px)] flex items-center py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center w-full">
           {/* Kolom Kiri: Intro & CTA */}
@@ -107,17 +108,15 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Foto Profil Bulat dengan Scale-In & Hover */}
+          {/* Kolom Kanan: Foto Profil Bulat */}
           <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
             <div className="animate-scale-in delay-200 group relative w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64">
-              {/* Efek Glow Melingkar */}
               <div
                 className="absolute -inset-2 rounded-full 
                 bg-linear-to-tr from-indigo-500/30 via-sky-500/20 to-slate-700/20 
                 blur-xl transition-all duration-500 group-hover:from-indigo-500/45 group-hover:blur-2xl"
               ></div>
 
-              {/* Ring Border Tipis */}
               <div className="relative w-full h-full rounded-full p-1.5 bg-linear-to-b from-indigo-400/50 to-slate-700/50 shadow-2xl transition-transform duration-500 group-hover:scale-[1.03]">
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-800">
                   <Image
@@ -134,39 +133,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Projects Preview Section */}
+      {/* Featured Projects Preview Section (Muncul saat di-scroll) */}
       <section className="py-16 border-t border-slate-800/80">
-        <div className="animate-fade-in-up delay-500 flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-          <div>
-            <p className="text-sm font-medium text-indigo-400 mb-1">
-              Highlighted Work
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-50">
-              Featured Projects
-            </h2>
-          </div>
+        <RevealOnScroll>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <p className="text-sm font-medium text-indigo-400 mb-1">
+                Highlighted Work
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-50">
+                Featured Projects
+              </h2>
+            </div>
 
-          <Link
-            href="/projects"
-            className="group text-sm font-medium text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1"
-          >
-            View all projects{" "}
-            <span className="transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
-        </div>
+            <Link
+              href="/projects"
+              className="group text-sm font-medium text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1"
+            >
+              View all projects{" "}
+              <span className="transition-transform duration-200 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
+        </RevealOnScroll>
 
         <div className="grid gap-8 md:grid-cols-2">
           {featuredProjects.map((project, index) => (
-            <div
-              key={project.title}
-              className={`animate-fade-in-up ${
-                index === 0 ? "delay-600" : "delay-700"
-              }`}
-            >
+            <RevealOnScroll key={project.title} delay={index * 150}>
               <ProjectCard {...project} />
-            </div>
+            </RevealOnScroll>
           ))}
         </div>
       </section>
