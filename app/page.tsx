@@ -49,44 +49,47 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center w-full">
           {/* Kolom Kiri: Intro & CTA */}
           <div className="md:col-span-7 order-2 md:order-1 text-center md:text-left">
-            {/* Badge Status */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
+            {/* 1. Badge Status */}
+            <div className="animate-fade-in-up delay-100 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Open for Internship & Developer Opportunities
             </div>
 
-            <p className="text-sm font-medium text-slate-400 mb-2">
+            {/* 2. Nama & Judul */}
+            <p className="animate-fade-in-up delay-200 text-sm font-medium text-slate-400 mb-2">
               Hi, I’m Hendra Siswanto
             </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-50 mb-4 leading-tight">
+            <h1 className="animate-fade-in-up delay-200 text-4xl md:text-5xl font-bold tracking-tight text-slate-50 mb-4 leading-tight">
               Full-Stack & Frontend{" "}
               <span className="text-indigo-400">Developer</span>
             </h1>
 
-            <p className="text-slate-400 max-w-lg mx-auto md:mx-0 mb-8 leading-relaxed">
+            {/* 3. Deskripsi */}
+            <p className="animate-fade-in-up delay-300 text-slate-400 max-w-lg mx-auto md:mx-0 mb-8 leading-relaxed">
               I build clean, responsive, and user-focused web applications—combining
               modern frontend interfaces with reliable backend systems.
             </p>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-10">
+            {/* 4. Tombol CTA */}
+            <div className="animate-fade-in-up delay-400 flex flex-wrap justify-center md:justify-start gap-4 mb-10">
               <Link
                 href="/projects"
-                className="px-6 py-3 bg-indigo-500 text-white font-medium rounded-xl hover:bg-indigo-400 transition shadow-lg shadow-indigo-500/20"
+                className="px-6 py-3 bg-indigo-500 text-white font-medium rounded-xl hover:bg-indigo-400 hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-indigo-500/20"
               >
                 Explore Projects
               </Link>
 
               <a
                 href="/HendraSiswanto-Resume.pdf"
-                className="px-6 py-3 border border-slate-700 bg-slate-800/50 text-slate-200 font-medium rounded-xl hover:bg-slate-800 hover:border-slate-600 transition"
+                className="px-6 py-3 border border-slate-700 bg-slate-800/50 text-slate-200 font-medium rounded-xl hover:bg-slate-800 hover:border-slate-600 hover:-translate-y-0.5 transition-all duration-200"
               >
                 Download CV
               </a>
             </div>
 
-            {/* Core Tech Stack */}
-            <div>
+            {/* 5. Core Tech Stack */}
+            <div className="animate-fade-in-up delay-500">
               <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-3">
                 Core Technologies
               </p>
@@ -94,7 +97,7 @@ export default function Home() {
                 {techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-medium px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300"
+                    className="text-xs font-medium px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:border-indigo-500/50 hover:text-indigo-200 transition-colors"
                   >
                     {tech}
                   </span>
@@ -103,24 +106,24 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Foto Profil Bulat */}
+          {/* Kolom Kanan: Foto Profil Bulat dengan Scale-In & Hover */}
           <div className="md:col-span-5 order-1 md:order-2 flex justify-center md:justify-end">
-            <div className="relative w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64">
+            <div className="animate-scale-in delay-200 group relative w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64">
               {/* Efek Glow Melingkar */}
               <div
                 className="absolute -inset-2 rounded-full 
                 bg-linear-to-tr from-indigo-500/30 via-sky-500/20 to-slate-700/20 
-                blur-xl"
+                blur-xl transition-all duration-500 group-hover:from-indigo-500/45 group-hover:blur-2xl"
               ></div>
 
               {/* Ring Border Tipis */}
-              <div className="relative w-full h-full rounded-full p-1.5 bg-linear-to-b from-indigo-400/50 to-slate-700/50 shadow-2xl">
+              <div className="relative w-full h-full rounded-full p-1.5 bg-linear-to-b from-indigo-400/50 to-slate-700/50 shadow-2xl transition-transform duration-500 group-hover:scale-[1.03]">
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-800">
                   <Image
                     src="/images/profile.png"
                     alt="Hendra profile photo"
                     fill
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     priority
                   />
                 </div>
@@ -132,7 +135,7 @@ export default function Home() {
 
       {/* Featured Projects Preview Section */}
       <section className="py-16 border-t border-slate-800/80">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div className="animate-fade-in-up delay-500 flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
             <p className="text-sm font-medium text-indigo-400 mb-1">
               Highlighted Work
@@ -144,15 +147,25 @@ export default function Home() {
 
           <Link
             href="/projects"
-            className="text-sm font-medium text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1"
+            className="group text-sm font-medium text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1"
           >
-            View all projects <span>→</span>
+            View all projects{" "}
+            <span className="transition-transform duration-200 group-hover:translate-x-1">
+              →
+            </span>
           </Link>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.title} {...project} />
+          {featuredProjects.map((project, index) => (
+            <div
+              key={project.title}
+              className={`animate-fade-in-up ${
+                index === 0 ? "delay-600" : "delay-700"
+              }`}
+            >
+              <ProjectCard {...project} />
+            </div>
           ))}
         </div>
       </section>
