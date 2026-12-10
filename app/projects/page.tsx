@@ -21,7 +21,7 @@ const projects = [
       "Supabase",
       "Swagger UI",
     ],
-    live: "https://hendra-portofolio.vercel.app/projects",
+    live: "https://stockflow-project-ten.vercel.app/",
     github: "https://github.com/HendraSiswanto/stockflow-project",
     image: "/images/stockflow.png",
     featured: true,
@@ -77,11 +77,11 @@ export default function ProjectsPage() {
   return (
     <section className="max-w-5xl mx-auto px-6 py-20">
       <div className="mb-14 text-center max-w-2xl mx-auto">
-        <p className="text-sm font-medium text-indigo-600 mb-2">Portfolio</p>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-4">
+        <p className="text-sm font-medium text-indigo-400 mb-2">Portfolio</p>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-50 mb-4">
           Selected Projects
         </h1>
-        <p className="text-slate-600 leading-relaxed">
+        <p className="text-slate-400 leading-relaxed">
           A collection of frontend and full-stack applications demonstrating
           clean UI architecture, REST APIs, and database integration.
         </p>
