@@ -18,31 +18,24 @@ const contacts = [
   {
     title: "GitHub",
     subtitle: "See my projects & code",
-    label: "https://github.com",
-    href: "https://github.com",
+    label: "https://github.com/HendraSiswanto/",
+    href: "https://github.com/HendraSiswanto/",
     external: true,
   },
   {
     title: "LinkedIn",
     subtitle: "Let’s connect professionally",
-    label: "https://linkedin.com",
-    href: "https://linkedin.com",
+    label: "https://www.linkedin.com/in/hendrasiswanto/",
+    href: "https://www.linkedin.com/in/hendrasiswanto/",
     external: true,
   },
   {
     title: "Vercel",
     subtitle: "Deployed live applications",
-    label: "https://vercel.com",
-    href: "https://vercel.com",
+    label: "https://vercel.com/hendra-siswantos-projects",
+    href: "https://vercel.com/hendra-siswantos-projects",
     external: true,
-  },
-  {
-    title: "Instagram",
-    subtitle: "Personal & creative side",
-    label: "https://instagram.com__",
-    href: "https://instagram.com__",
-    external: true,
-  },
+  }
 ];
 
 export default function ContactPage() {
