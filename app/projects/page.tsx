@@ -42,6 +42,7 @@ const projects = [
     live: "https://vercel.app",
     github: "https://github.com",
     image: "/images/moneyTracker.png",
+    featured: true,
   },
   {
     title: "To Do List App",
