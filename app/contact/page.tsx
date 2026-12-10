@@ -4,118 +4,84 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Hendra Siswanto for frontend developer opportunities, internships, or collaborations.",
+    "Get in touch with Hendra Siswanto for developer opportunities, internships, or collaborations.",
 };
+
+const contacts = [
+  {
+    title: "Email",
+    subtitle: "Let’s talk directly",
+    label: "etik.hendra@gmail.com",
+    href: "mailto:etik.hendra@gmail.com",
+    external: false,
+  },
+  {
+    title: "GitHub",
+    subtitle: "See my projects & code",
+    label: "https://github.com",
+    href: "https://github.com",
+    external: true,
+  },
+  {
+    title: "LinkedIn",
+    subtitle: "Let’s connect professionally",
+    label: "https://linkedin.com",
+    href: "https://linkedin.com",
+    external: true,
+  },
+  {
+    title: "Vercel",
+    subtitle: "Deployed live applications",
+    label: "https://vercel.com",
+    href: "https://vercel.com",
+    external: true,
+  },
+  {
+    title: "Instagram",
+    subtitle: "Personal & creative side",
+    label: "https://instagram.com__",
+    href: "https://instagram.com__",
+    external: true,
+  },
+];
+
 export default function ContactPage() {
   return (
-    <section className="max-w-4xl mx-auto px-4 py-20">
-      <h1 className="text-4xl font-bold mb-6 flex justify-center">Contact</h1>
-
-      <p className="text-gray-600 mb-12 flex justify-center items-center">
-        Interested in working together or have an opportunity? Feel free to
-        reach out through any of the platforms below.
-      </p>
-
-      <div className=" grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
-        <div
-          className="
-          w-full max-w-sm
-            rounded-2xl border border-gray-200 bg-white p-6
-            border-l-4 border-l-gray-200
-            transition-all duration-300
-            hover:-translate-y-0.5 hover:shadow-lg hover:border-l-blue-400
-          "
-        >
-          <h2 className="text-lg font-semibold mb-2">Email</h2>
-          <p className="text-gray-600 mb-4">Let’s talk directly</p>
-          <Link
-            href="mailto:etik.hendra@gmail.com"
-            className="text-blue-600 font-medium hover:underline"
-          >
-            etik.hendra@gmail.com
-          </Link>
-        </div>
-
-        <div
-          className="
-          w-full max-w-sm
-            rounded-2xl border border-gray-200 bg-white p-6
-            border-l-4 border-l-gray-200
-            transition-all duration-300
-            hover:-translate-y-0.5 hover:shadow-lg hover:border-l-blue-400
-          "
-        >
-          <h2 className="text-lg font-semibold mb-2">GitHub</h2>
-          <p className="text-gray-600 mb-4">See my projects & code</p>
-          <Link
-            href="https://github.com/HendraSiswanto"
-            target="_blank"
-            className="text-blue-600 font-medium hover:underline"
-          >
-            github.com/HendraSiswanto
-          </Link>
-        </div>
-
-        <div
-          className="
-          w-full max-w-sm
-            rounded-2xl border border-gray-200 bg-white p-6
-            border-l-4 border-l-gray-200
-            transition-all duration-300
-            hover:-translate-y-0.5 hover:shadow-lg hover:border-l-blue-400
-          "
-        >
-          <h2 className="text-lg font-semibold mb-2">LinkedIn</h2>
-          <p className="text-gray-600 mb-4">Let’s connect professionally</p>
-          <Link
-            href="https://linkedin.com/in/hendrasiswanto"
-            target="_blank"
-            className="text-blue-600 font-medium hover:underline"
-          >
-            linkedin.com/in/hendrasiswanto
-          </Link>
-        </div>
+    <section className="max-w-4xl mx-auto px-6 py-20">
+      <div className="mb-14 text-center max-w-xl mx-auto">
+        <p className="text-sm font-medium text-indigo-400 mb-2">Get in Touch</p>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-50 mb-4">
+          Contact
+        </h1>
+        <p className="text-slate-400 leading-relaxed">
+          Interested in working together or have an opportunity? Feel free to
+          reach out through any of the platforms below.
+        </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 place-items-center">
-        <div
-          className="
-          w-full max-w-sm
-            rounded-2xl border border-gray-200 bg-white p-6
-            border-l-4 border-l-gray-200
-            transition-all duration-300
-            hover:-translate-y-0.5 hover:shadow-lg hover:border-l-blue-400
-          "
-        >
-          <h2 className="text-lg font-semibold mb-2">Vercel</h2>
-          <p className="text-gray-600 mb-4">Deployed projects</p>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {contacts.map((item) => (
           <Link
-            href="https://vercel.com/hendra-siswantos-projects"
-            target="_blank"
-            className="text-blue-600 font-medium hover:underline"
+            key={item.title}
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            className="group rounded-2xl border border-slate-700/80 bg-slate-800/60 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-500/50 hover:bg-slate-800"
           >
-            vercel.com/hendra-siswanto-projects
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="text-lg font-semibold text-slate-100 group-hover:text-indigo-300 transition-colors">
+                {item.title}
+              </h2>
+              <span className="text-slate-500 group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all">
+                ↗
+              </span>
+            </div>
+            <p className="text-sm text-slate-400 mb-4">{item.subtitle}</p>
+            <p className="text-sm font-medium text-indigo-400 truncate">
+              {item.label}
+            </p>
           </Link>
-        </div>
-        <div
-          className="
-          w-full max-w-sm
-          rounded-2xl border border-gray-200 bg-white p-6
-          border-l-4 border-l-gray-200
-          transition-all duration-300
-          hover:-translate-y-0.5 hover:shadow-lg hover:border-l-blue-400
-           "
-        >
-          <h2 className="text-lg font-semibold mb-2">Instagram</h2>
-          <p className="text-gray-600 mb-4">Personal & creative side</p>
-          <Link
-            href="https://instagram.com/hendras__"
-            target="_blank"
-            className="text-blue-600 font-medium hover:underline"
-          >
-            instagram.com/hendras__
-          </Link>
-        </div>
+        ))}
       </div>
     </section>
   );
