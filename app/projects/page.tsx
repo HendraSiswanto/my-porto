@@ -39,8 +39,8 @@ const projects = [
       "Prisma",
       "PostgreSQL",
     ],
-    live: "https://vercel.app",
-    github: "https://github.com",
+    live: "https://moneytracker-project.vercel.app/",
+    github: "https://github.com/HendraSiswanto/Money-tracker",
     image: "/images/moneyTracker.png",
     featured: true,
   },
@@ -49,8 +49,8 @@ const projects = [
     description:
       "A task management application for organizing daily tasks, tracking completion statuses, and adding detailed notes.",
     tech: ["Next.js", "React", "Tailwind", "TypeScript", "Responsive UI"],
-    live: "https://vercel.app",
-    github: "https://github.com",
+    live: "https://hendra-todolist-personal.vercel.app/",
+    github: "https://github.com/HendraSiswanto/hendra-todolist",
     image: "/images/toDoList.jpeg",
   },
   {
@@ -58,8 +58,8 @@ const projects = [
     description:
       "An interactive workout generator featuring randomized routines, countdown timers, and workout session history.",
     tech: ["Firebase", "React", "Chakra UI", "TypeScript", "Responsive UI"],
-    live: "https://vercel.app",
-    github: "https://github.com",
+    live: "https://random-workout-steel.vercel.app/",
+    github: "https://github.com/HendraSiswanto/random-workout",
     image: "/images/workoutGen.png",
   },
   {
@@ -67,8 +67,8 @@ const projects = [
     description:
       "A game discovery interface powered by a public REST API with sorting by genre, release date, platform, and rating.",
     tech: ["REST API", "React", "Chakra UI", "TypeScript", "Responsive UI"],
-    live: "https://vercel.app",
-    github: "https://github.com",
+    live: "https://my-game-woad.vercel.app/",
+    github: "https://github.com/HendraSiswanto/my-game",
     image: "/images/gameList.jpeg",
   },
 ];
