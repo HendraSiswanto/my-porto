@@ -62,7 +62,7 @@ export default function AboutPage() {
           <p className="text-slate-300 leading-relaxed text-sm md:text-base">
             I’m currently looking for an{" "}
             <span className="font-medium text-white">
-              internship or junior developer role
+              junior backend or frontend developer role
             </span>{" "}
             where I can grow, learn from experienced engineers, and contribute
             to real-world products.
