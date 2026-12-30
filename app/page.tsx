@@ -177,7 +177,7 @@ export default function Home() {
               href="/projects"
               className="group text-sm font-medium text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-1"
             >
-              View all projects{" "}
+              Or view in project section{" "}
               <span className="transition-transform duration-200 group-hover:translate-x-1">
                 →
               </span>
